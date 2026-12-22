@@ -52,7 +52,7 @@ class StartPage(QWidget):
         self.open_button.clicked.connect(self.open_requested.emit);actions.addWidget(self.open_button);actions.addStretch();left.addLayout(actions)
         shortcut=QLabel('快捷键：Ctrl+N 新建工程 · Ctrl+O 打开工程');shortcut.setObjectName('startShortcut');left.addSpacing(10);left.addWidget(shortcut)
         left.addStretch(1)
-        note=QLabel('非官方玩家工具 · 公开版从本机游戏目录读取原版关卡与编译器')
+        note=QLabel('非官方玩家工具 · 自带 2.1.344 关卡模板、元件图像与编译组件')
         note.setObjectName('startFootnote');note.setWordWrap(True);left.addSpacing(28);left.addWidget(note)
         self.columns.addWidget(intro,3)
 

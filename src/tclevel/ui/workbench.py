@@ -93,7 +93,7 @@ class ProjectWizard(EditorDialog):
         self.mode_info=QLabel();self.mode_info.setWordWrap(True);layout.addWidget(self.mode_info)
         self.details=QWidget();details=QVBoxLayout(self.details);details.setContentsMargins(0,0,0,0)
         self.source_section=QWidget();source_form=QFormLayout(self.source_section);source_form.setContentsMargins(0,0,0,0)
-        self.source_path=QLineEdit();self.source_path.setPlaceholderText('选择游戏目录或其中的 campaign 文件夹')
+        self.source_path=QLineEdit();self.source_path.setPlaceholderText('选择要导入的 campaign 文件夹')
         row=QHBoxLayout();row.addWidget(self.source_path);row.addWidget(button('浏览…',self.browse_source));source_form.addRow('原版关卡来源',row);details.addWidget(self.source_section)
         form=QFormLayout();self.project_name=QLineEdit();self.project_name.setAccessibleName('工程名称');form.addRow('工程名称',self.project_name)
         self.parent_path=QLineEdit(str(Path.cwd()));self.parent_path.setAccessibleName('工程保存位置')
@@ -108,12 +108,12 @@ class ProjectWizard(EditorDialog):
         self.project_name.setText(name)
         self.project_name.textChanged.connect(self.update_destination);self.parent_path.textChanged.connect(self.update_destination)
         self.destination_path.textChanged.connect(self.update_creation_state);self.creation_mode.currentIndexChanged.connect(self.update_mode)
-        self.bundled=(TEMPLATES/'native_campaign/main/meta.txt').is_file()
+        self.bundled=all((TEMPLATES/package/marker).is_file() for package,marker in (
+            ('native_campaign','main/meta.txt'),('native_bootstrap','nand_gate/meta.txt'),('native_tools','foundry/meta.txt')))
         self.local_campaign=installed_campaign() if not self.bundled else None
-        if self.local_campaign:self.source_path.setText(str(self.local_campaign))
         self.update_destination();self.update_mode()
     def browse_source(self):
-        path=QFileDialog.getExistingDirectory(self,'选择游戏 campaign 根目录')
+        path=QFileDialog.getExistingDirectory(self,'选择要导入的 campaign 文件夹')
         if path:
             root=Path(path)
             if (root/'campaign/main/meta.txt').exists():root=root/'campaign'
@@ -146,8 +146,10 @@ class ProjectWizard(EditorDialog):
         self.source_section.setVisible(choose);self.scan_label.setVisible(choose)
         self.blank_button.setVisible(blank)
         self.create_button.setVisible(not blank)
-        description='创建独立工程，保留教程、工坊和沙盒入口。' if blank else (
-            '按原版文件清单创建独立工程。' if mode=='builtin' else '复制所选关卡与附属资源，编辑保存在工程副本中。')
+        self.create_button.setText('从原版创建工程' if mode=='builtin' else '导入 campaign')
+        description='使用编辑器自带的空白模板创建独立工程，无需选择游戏目录。' if blank else (
+            '使用编辑器自带的原版关卡模板创建完整副本，无需选择游戏目录。' if mode=='builtin' else
+            '只选择要导入的 campaign 文件夹并复制到独立工程；不需要填写游戏安装目录。')
         if mode is not False and not self.bundled:
             description+=(' 来源：'+str(self.local_campaign)) if self.local_campaign else ' 请选择游戏安装目录或 campaign 文件夹。'
         self.mode_info.setText(description)

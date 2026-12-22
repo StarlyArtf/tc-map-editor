@@ -9,6 +9,15 @@ from PyInstaller.utils.win32.versioninfo import (
 )
 
 root = Path(SPECPATH).parent
+template_root = root / 'src/tclevel/data/templates'
+required_templates = (
+    'native_campaign/main/meta.txt',
+    'native_bootstrap/nand_gate/meta.txt',
+    'native_tools/foundry/meta.txt',
+)
+missing_templates = [name for name in required_templates if not (template_root / name).is_file()]
+if missing_templates:
+    raise RuntimeError('Bundled game templates are missing: ' + ', '.join(missing_templates))
 release_version = tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))['project']['version']
 version_numbers = tuple(int(part) for part in release_version.split('.')) + (0,)
 
@@ -34,8 +43,9 @@ a = Analysis(
                          (str(root/'src/tclevel/data/app.ico'),'tclevel/data'),
                          (str(root/'src/tclevel/data/check.xpm'),'tclevel/data'),
                          (str(root/'src/tclevel/data/templates/campaign-files.json'),'tclevel/data/templates'),
-                         (str(root/'src/tclevel/data/templates/native_bootstrap/manifest.json'),'tclevel/data/templates/native_bootstrap'),
-                         (str(root/'src/tclevel/data/templates/native_tools/manifest.json'),'tclevel/data/templates/native_tools')], hiddenimports=[], hookspath=[], hooksconfig={},
+                         (str(template_root/'native_campaign'),'tclevel/data/templates/native_campaign'),
+                         (str(template_root/'native_bootstrap'),'tclevel/data/templates/native_bootstrap'),
+                         (str(template_root/'native_tools'),'tclevel/data/templates/native_tools')], hiddenimports=[], hookspath=[], hooksconfig={},
     runtime_hooks=[], excludes=[], noarchive=False, optimize=0,
 )
 a.binaries = [entry for entry in a.binaries

@@ -1,6 +1,6 @@
 # TC Level Editor MCP
 
-Windows 关卡编辑器，附可供 agent 调用的 MCP stdio 服务。解压完整压缩包即可使用，不需要 Python 或编辑器源码。从本机游戏目录读取原版关卡。原版编译检查需要用户自行提供游戏安装目录；包内不含 compile.dll。
+Windows 关卡编辑器，附可供 agent 调用的 MCP stdio 服务。解压完整压缩包即可使用，不需要 Python、编辑器源码或游戏安装。标准包自带 2.1.344 原版关卡与空白模板、元件图像和原版编译组件；只有把导出的 campaign 放入游戏中实际运行时才需要玩家自己的《Turing Complete》。
 
 ## 连接正在使用的编辑器
 

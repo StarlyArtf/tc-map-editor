@@ -8,6 +8,21 @@ $root=Split-Path -Parent $PSScriptRoot
 $python=if($PythonExecutable){(Resolve-Path -LiteralPath $PythonExecutable).Path}else{Join-Path $root '.venv/Scripts/python.exe'}
 $version=(& $python -c "import tomllib,sys; print(tomllib.load(open(sys.argv[1],'rb'))['project']['version'])" (Join-Path $root 'pyproject.toml'))
 if($LASTEXITCODE -ne 0 -or $version -notmatch '^\d+\.\d+\.\d+$'){throw 'Invalid release version.'}
+$runtimeGame=$Game
+if(!$runtimeGame -and $Edition -ne 'offline'){
+    $previousPythonPath=$env:PYTHONPATH
+    try {
+        $env:PYTHONPATH=Join-Path $root 'src'
+        $runtimeGame=(& $python -c "from tclevel.game_assets import installed_game_directories; from pathlib import Path; print(next((str(g) for g in installed_game_directories() if all((g/p).is_file() for p in ('compile_real.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll','asset/component_sprites/com_and_bit.png'))),''))") | Select-Object -Last 1
+    } finally {$env:PYTHONPATH=$previousPythonPath}
+}
+if($Edition -ne 'offline'){
+    if(!$runtimeGame){throw 'Turing Complete runtime not found. Pass -Game with the game installation directory.'}
+    $runtimeGame=(Resolve-Path -LiteralPath $runtimeGame).Path
+    foreach($required in 'compile_real.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll','asset/component_sprites/com_and_bit.png'){
+        if(!(Test-Path -LiteralPath (Join-Path $runtimeGame $required) -PathType Leaf)){throw "Missing bundled runtime resource: $required"}
+    }
+}
 
 # Keep builds independent of TEMP and of the integrity label of older releases.
 $previous=@{}
@@ -35,6 +50,10 @@ try {
     } else {
         & $python -m PyInstaller --noconfirm --distpath $stage --workpath "build/pyinstaller-$Edition" tools/TCLevelEditor.spec
         if($LASTEXITCODE -ne 0){throw 'Packaging failed.'}
+        $compilerTarget=New-Item -ItemType Directory -Path "$releaseRoot/compiler" -Force
+        Copy-Item -LiteralPath (Join-Path $runtimeGame 'compile_real.dll'),(Join-Path $runtimeGame 'libgcc_s_seh-1.dll'),(Join-Path $runtimeGame 'libwinpthread-1.dll') -Destination $compilerTarget
+        $spriteTarget=New-Item -ItemType Directory -Path "$releaseRoot/assets/component_sprites" -Force
+        Copy-Item -Path (Join-Path $runtimeGame 'asset/component_sprites/*.png') -Destination $spriteTarget
         Copy-Item -LiteralPath 'THIRD_PARTY_NOTICES.md' -Destination $releaseRoot
         if($Edition -eq 'mcp'){
             Copy-Item -LiteralPath 'docs/agent-guide.md' -Destination "$releaseRoot/README.md"
@@ -53,6 +72,9 @@ try {
     }
     foreach($exe in 'TCLevelEditor.exe','TCCompilerWorker.exe','TCLevelAgent.exe'){
         if(!(Test-Path -LiteralPath "$releaseRoot/$exe" -PathType Leaf)){throw "Missing $exe"}
+    }
+    foreach($resource in 'compiler/compile_real.dll','compiler/libgcc_s_seh-1.dll','compiler/libwinpthread-1.dll','assets/component_sprites/com_and_bit.png'){
+        if(!(Test-Path -LiteralPath "$releaseRoot/$resource" -PathType Leaf)){throw "Missing bundled runtime resource: $resource"}
     }
     # ZIPs inherit the destination permissions on extraction. Never lower existing ACLs.
     $zipName="TCLevelEditor-$version-Windows-$name.zip"

@@ -1,6 +1,7 @@
 """Versioned built-in geometry data; no loader or running game is needed."""
 from dataclasses import dataclass
 import json
+import sys
 from pathlib import Path
 from itertools import chain
 from .game_assets import installed_game_directories
@@ -15,6 +16,9 @@ def discover_component_sprites(source='',compiler_dir=''):
     if compiler_dir:roots.append(Path(compiler_dir))
     if source:
         source=Path(source);roots.extend([source,*list(source.parents)[:4]])
+    if getattr(sys,'frozen',False):
+        application=Path(sys.executable).parent
+        roots.extend([application/'assets',application/'asset'])
     seen=set()
     for root in chain(roots,installed_game_directories()):
         for relative in (Path('asset/component_sprites'),Path('component_sprites')):

@@ -4,7 +4,7 @@
 - Qt 动态库：随 PySide6-Essentials 分发，保留为独立动态库。
 - PyInstaller：用于构建独立程序，许可及 bootloader 例外见 https://pyinstaller.org/en/stable/license.html 。
 
-公开发行包不含游戏 EXE、DLL、原版关卡文件或游戏美术素材。新建工程时，编辑器按文件清单从用户自己的游戏安装目录读取所需内容。游戏和素材的权利归原权利人所有。
+公开发行包为创建、预览和编译检查工程自带经 2.1.344 验证的原版关卡模板、元件图像及原版编译组件（`compile_real.dll` 与其运行所需的 `libgcc_s_seh-1.dll`、`libwinpthread-1.dll`）。安装包不包含游戏 EXE、引擎 DLL 或用于转发的 `compile.dll`。要把导出的 campaign 实际运行起来，用户仍需在自己的《Turing Complete》中验收。游戏、元件图像和原版编译组件的权利归原权利人所有。
 
 # Native circuit format
 

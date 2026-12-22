@@ -1,4 +1,4 @@
-"""Locate locally installed game resources without copying or bundling them."""
+"""Resolve editor-bundled templates and optional local game resources."""
 import os
 from pathlib import Path
 import re

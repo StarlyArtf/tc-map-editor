@@ -6,7 +6,7 @@ import sys
 def bundled_directory():
     if getattr(sys, 'frozen', False):
         folder = Path(sys.executable).parent / 'compiler'
-        if (folder / 'compile.dll').is_file():
+        if any((folder / name).is_file() for name in ('compile_real.dll','compile.dll')):
             return folder
     return None
 
