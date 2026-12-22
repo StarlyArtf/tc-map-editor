@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from PySide6.QtCore import QEventLoop,QTimer
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication,QLabel
 
 from tclevel.game_assets import TEMPLATES
 from tclevel.ui.workbench import ProjectWizard
@@ -62,6 +62,7 @@ class BundledProjectModeTests(unittest.TestCase):
             wizard.creation_mode.setCurrentIndex(wizard.creation_mode.findData(False));self.app.processEvents()
             self.assertFalse(wizard.source_section.isHidden())
             self.assertIn('campaign 文件夹',wizard.source_path.placeholderText())
+            self.assertIn('Campaign 来源',[label.text() for label in wizard.source_section.findChildren(QLabel)])
             self.assertEqual(wizard.create_button.text(),'导入 campaign')
             self.assertEqual(wizard.source_path.text(),'')
             lookup.assert_not_called()

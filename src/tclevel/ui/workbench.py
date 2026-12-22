@@ -86,7 +86,7 @@ class ProjectImport(QRunnable):
 
 class ProjectWizard(EditorDialog):
     def __init__(self,parent=None,appearance=None):
-        super().__init__(parent,appearance);self.project=None;self.import_job=None;self.import_progress=None;self.close_after_import=False;self.setWindowTitle('创建原版关卡工程');self.resize(780,430);self.setStyleSheet(STYLE)
+        super().__init__(parent,appearance);self.project=None;self.import_job=None;self.import_progress=None;self.close_after_import=False;self.setWindowTitle('创建关卡工程');self.resize(780,430);self.setStyleSheet(STYLE)
         layout=QVBoxLayout(self.content);layout.setContentsMargins(26,24,26,24);layout.setSpacing(14)
         title=QLabel('创建独立关卡工程');title.setObjectName('title');layout.addWidget(title)
         self.creation_mode=ChoiceComboBox();self.creation_mode.addItem('从空白开始',True);self.creation_mode.addItem('从原版关卡创建','builtin');self.creation_mode.addItem('导入其他 campaign',False);self.creation_mode.setAccessibleName('工程创建方式');layout.addWidget(self.creation_mode)
@@ -94,7 +94,8 @@ class ProjectWizard(EditorDialog):
         self.details=QWidget();details=QVBoxLayout(self.details);details.setContentsMargins(0,0,0,0)
         self.source_section=QWidget();source_form=QFormLayout(self.source_section);source_form.setContentsMargins(0,0,0,0)
         self.source_path=QLineEdit();self.source_path.setPlaceholderText('选择要导入的 campaign 文件夹')
-        row=QHBoxLayout();row.addWidget(self.source_path);row.addWidget(button('浏览…',self.browse_source));source_form.addRow('原版关卡来源',row);details.addWidget(self.source_section)
+        self.source_path.setAccessibleName('要导入的 Campaign 来源')
+        row=QHBoxLayout();row.addWidget(self.source_path);row.addWidget(button('浏览…',self.browse_source));source_form.addRow('Campaign 来源',row);details.addWidget(self.source_section)
         form=QFormLayout();self.project_name=QLineEdit();self.project_name.setAccessibleName('工程名称');form.addRow('工程名称',self.project_name)
         self.parent_path=QLineEdit(str(Path.cwd()));self.parent_path.setAccessibleName('工程保存位置')
         row=QHBoxLayout();row.addWidget(self.parent_path);row.addWidget(button('选择位置…',self.browse_destination));form.addRow('保存位置',row)
