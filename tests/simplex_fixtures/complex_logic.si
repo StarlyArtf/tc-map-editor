@@ -1,0 +1,38 @@
+// Global state used by the level script.
+var global_value = U8 0
+
+def bits(value: U8, size: Int) Str {
+    var text = ""
+    var index = size - 1
+    while index >= 0 {
+        if ((value >> index) & 1) == 0 {
+            text += "[F]"
+        } else {
+            text += "[T]"
+        }
+        index -= 1
+    }
+    return text
+}
+
+def get_input(cycle: Int) Input {
+    let a = U8 (cycle & 0xff)
+    global_value += a
+    switch cycle % 3
+        case 0 { return Input {a: a, b: U8 1} }
+        case 1 { return Input {a: a, b: U8 2} }
+        case 2 { return Input {a: a, b: U8 3} }
+    return Input {a: a, b: U8 0}
+}
+
+def check_output(cycle: Int, input: Input, output: Output) TestResult {
+    let seen = U8 get_ram_value("Main Memory", cycle, <U8>)
+    if output.output_is_z || seen != input.a {
+        set_error((31337_1, `Expected {input.a}, got {seen}`))
+        return fail
+    } else if cycle == 0x10 {
+        return win
+    }
+    ui_set_text(`table[0][1]`, bits(input.a, 8))
+    return pass
+}

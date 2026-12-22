@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "game_version": "2.1.344",
+  "source": "Original Turing Complete campaign: introduction, nand_gate and not_gate",
+  "sha256": {
+    "introduction/circuit.data": "e66bff39c6b59514d7f9bee1c6252284a0ccc1c15192686839972a95774d3b4e",
+    "introduction/label.txt": "c026ecf556e0fc69adbeb679093c5662e2737abc21a4728458f7aa5b521013ea",
+    "introduction/meta.txt": "08d843598fc3e2a5751182701ae878af74937503eb8a4e21ffe6c143525e4d86",
+    "introduction/test.si": "c92fbe06857dc460b61cfc13ec97b57b5593916b73f2598429b584767dc04a62",
+    "nand_gate/circuit.data": "44b606720a057f11d2db1dc8ff60197697c7fd9695a42ca7efd5b713477b7490",
+    "nand_gate/label.txt": "72e4135fc4890ad600551e7eb703d4aa7f892fc5fcfae289d140c379c9e41275",
+    "nand_gate/meta.txt": "9a7ff5534b314ed368d535b9f47c75c0ef4978de7781e53029b4883d62d8ca71",
+    "nand_gate/test.si": "f39994a777e1919c91870aaccf176aecae81688555a25a6e19f04bf7ecdd5f8f",
+    "not_gate/circuit.data": "6db99eb1659f47cf726873a9077cb0549fc0f625bed93075960e2cb45f31acc9",
+    "not_gate/hint_0.data": "8565a9567d0f9d9fa6de510e63e7e04325178f1fb68339f8fcce80bb88d22ab0",
+    "not_gate/hint_0.txt": "25942a4624944fcec01d27f19eb20f73650863efd74700df2b76fb74213d0c46",
+    "not_gate/hint_1.data": "9e549c2299a8fa7ff3e48d2f54bc89ddd121c3096f400d37d5c79fe41d2a185f",
+    "not_gate/hint_1.txt": "233cfa744215c8b66319dbecd5c235dc80c230858f60d2e8ee0afd1644d61506",
+    "not_gate/hint_solution.data": "84d5cccabf7c5b2333ede16e7abae0d0678a65fd4f1f66f816a87aa7f56b6e49",
+    "not_gate/label.txt": "72e4135fc4890ad600551e7eb703d4aa7f892fc5fcfae289d140c379c9e41275",
+    "not_gate/meta.txt": "3a26a43d7476c474700d4dbb83879da31c1dfbe3e564b4439646b42a539c8318",
+    "not_gate/test.si": "03b3979d6fb5708f9d60e20d500af7892f85ea29e53a912e07592c4c589d4551",
+    "not_gate/ui.txt": "1b38907f9b7ff056234476b4f3668125331e7eec200e73780420819ddbb7e32c"
+  }
+}

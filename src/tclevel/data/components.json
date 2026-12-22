@@ -1,0 +1,3801 @@
+{
+  "format": 1,
+  "game_version": "2.1.344",
+  "game_exe_sha256": "f88d6f070e07dcb9db1d73b5e0519184d0b69613891e65af319d099430a8cb3e",
+  "source": "2.1.334 prototype snapshot and save_monger@2ef0e5b, updated with 2.1.344 native enum and pin records.",
+  "snapshot_sha256": "83f2e44d7b1a98f906eefed076fcce8ff8c510c9a7da81edb932495c5724d32d",
+  "components": [
+    {
+      "kind": 0,
+      "symbol": "com_none",
+      "name": "com_none",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 1,
+      "symbol": "com_off",
+      "name": "OFF",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 2,
+      "symbol": "com_on",
+      "name": "ON",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 3,
+      "symbol": "com_not_bit",
+      "name": "NOT",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 4,
+      "symbol": "com_and_bit",
+      "name": "AND",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 5,
+      "symbol": "com_and_3_bit",
+      "name": "3 Pin AND",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 6,
+      "symbol": "com_nand_bit",
+      "name": "NAND",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 7,
+      "symbol": "com_or_bit",
+      "name": "OR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 8,
+      "symbol": "com_or_3_bit",
+      "name": "3 Pin OR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 9,
+      "symbol": "com_nor_bit",
+      "name": "NOR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 10,
+      "symbol": "com_xor_bit",
+      "name": "XOR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 11,
+      "symbol": "com_xnor_bit",
+      "name": "XNOR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 12,
+      "symbol": "com_switch_bit",
+      "name": "Switch",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 13,
+      "symbol": "com_delay_line_bit",
+      "name": "Delay Line",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 1,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 14,
+      "symbol": "com_register_bit",
+      "name": "Register",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": -1,
+          "width": 1,
+          "hidden": true
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -3,
+          "y": 0,
+          "width": 1,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 15,
+      "symbol": "com_full_adder",
+      "name": "Full Adder",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 0,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 16,
+      "symbol": "com_maker_bit_8",
+      "name": "Maker",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 4,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 5,
+          "x": -1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 6,
+          "x": -1,
+          "y": 3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 7,
+          "x": -1,
+          "y": 4,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 17,
+      "symbol": "com_splitter_bit_8",
+      "name": "Splitter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 4,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 5,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 6,
+          "x": 1,
+          "y": 3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 7,
+          "x": 1,
+          "y": 4,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 18,
+      "symbol": "com_not_word",
+      "name": "NOT",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 19,
+      "symbol": "com_or_word",
+      "name": "OR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 20,
+      "symbol": "com_and_word",
+      "name": "AND",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 21,
+      "symbol": "com_nand_word",
+      "name": "NAND",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 22,
+      "symbol": "com_nor_word",
+      "name": "NOR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 23,
+      "symbol": "com_xor_word",
+      "name": "XOR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 24,
+      "symbol": "com_xnor_word",
+      "name": "XNOR",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 25,
+      "symbol": "com_switch_word",
+      "name": "Switch",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 26,
+      "symbol": "com_equal",
+      "name": "Equal",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 27,
+      "symbol": "com_less_u",
+      "name": "Low < (unsigned)",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 28,
+      "symbol": "com_less_s",
+      "name": "Less < (signed)",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 29,
+      "symbol": "com_neg",
+      "name": "Negate",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 30,
+      "symbol": "com_add",
+      "name": "Add",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": 0,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 31,
+      "symbol": "com_mul",
+      "name": "Multiply",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 32,
+      "symbol": "com_div",
+      "name": "Divide",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 33,
+      "symbol": "com_lsl",
+      "name": "Shift Left",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 34,
+      "symbol": "com_lsr",
+      "name": "Shift Right",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 35,
+      "symbol": "com_rol",
+      "name": "Rotate Left",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 36,
+      "symbol": "com_ror",
+      "name": "Rotate Right",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 37,
+      "symbol": "com_asr",
+      "name": "Arithmetic Shift Right",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 38,
+      "symbol": "com_counter",
+      "name": "Counter",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": -1,
+          "width": 1,
+          "hidden": true
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 39,
+      "symbol": "com_register_word",
+      "name": "Register",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": -1,
+          "width": 1,
+          "hidden": true
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 40,
+      "symbol": "com_level_output_8_pin",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -4,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 4,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 5,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 6,
+          "x": -1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 7,
+          "x": -1,
+          "y": 3,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 41,
+      "symbol": "com_deleted_4",
+      "name": "Legacy Level And Delay",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -4,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 4,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 4,
+          "y": -1,
+          "width": 16,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": false
+    },
+    {
+      "kind": 42,
+      "symbol": "com_mux_word",
+      "name": "Mux (word)",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 43,
+      "symbol": "com_decoder_1",
+      "name": "1 Bit Decoder",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 44,
+      "symbol": "com_decoder_2",
+      "name": "2 Bit Decoder",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 2,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 45,
+      "symbol": "com_decoder_3",
+      "name": "3 Bit Decoder",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -2,
+          "width": 3,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": 0,
+          "y": -4,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 4,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 5,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 6,
+          "x": 1,
+          "y": 3,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 7,
+          "x": 1,
+          "y": 4,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 46,
+      "symbol": "com_constant",
+      "name": "Constant",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 47,
+      "symbol": "com_splitter_word_2",
+      "name": "Splitter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775806,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 48,
+      "symbol": "com_maker_word_2",
+      "name": "Word Maker",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 49,
+      "symbol": "com_clz",
+      "name": "Count leading zero",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 50,
+      "symbol": "com_register_word_config",
+      "name": "Auto Register",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 0,
+          "y": -2,
+          "width": 0,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": -1,
+          "width": 1,
+          "hidden": true
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 51,
+      "symbol": "com_probe_wire_asm",
+      "name": "Disassembling probe",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -4,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -4,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 52,
+      "symbol": "com_push_button",
+      "name": "Push Button",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 53,
+      "symbol": "com_pipelined_load_port",
+      "name": "com_pipelined_load_port",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 16,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -15,
+          "y": -1,
+          "width": 1,
+          "hidden": true
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -15,
+          "y": 0,
+          "width": 32,
+          "hidden": true
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 54,
+      "symbol": "com_load_port",
+      "name": "Load port",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -15,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -15,
+          "y": 0,
+          "width": 32,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 16,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 55,
+      "symbol": "com_delay_line_word",
+      "name": "Delay Line",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 56,
+      "symbol": "com_store_port",
+      "name": "Store port",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -15,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -15,
+          "y": 0,
+          "width": 32,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -15,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 4,
+          "x": -1,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 8,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 57,
+      "symbol": "com_ctz",
+      "name": "Count trailing zero",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 58,
+      "symbol": "com_cc_level_output",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -5,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 59,
+      "symbol": "com_level_gate",
+      "name": "Level Component",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -4,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 4,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 60,
+      "symbol": "com_level_input_1_pin",
+      "name": "Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 61,
+      "symbol": "com_level_input_word",
+      "name": "Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 62,
+      "symbol": "com_level_input_switched",
+      "name": "Switched Input",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 63,
+      "symbol": "com_level_input_2_pin",
+      "name": "Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 0,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 64,
+      "symbol": "com_level_input_3_pin",
+      "name": "Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 65,
+      "symbol": "com_level_input_4_pin",
+      "name": "Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 66,
+      "symbol": "com_mux_bit",
+      "name": "Mux (bit)",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 67,
+      "symbol": "com_deleted_17",
+      "name": "com_deleted_17",
+      "pins": [],
+      "developer": true,
+      "creatable": false
+    },
+    {
+      "kind": 68,
+      "symbol": "com_level_output_1_pin",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 69,
+      "symbol": "com_level_output_word",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 70,
+      "symbol": "com_level_output_switched",
+      "name": "Switched Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 71,
+      "symbol": "com_deleted_2",
+      "name": "com_deleted_2",
+      "pins": [],
+      "developer": true,
+      "creatable": false
+    },
+    {
+      "kind": 72,
+      "symbol": "com_deleted_3",
+      "name": "com_deleted_3",
+      "pins": [],
+      "developer": true,
+      "creatable": false
+    },
+    {
+      "kind": 73,
+      "symbol": "com_level_output_2_pin",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 74,
+      "symbol": "com_level_output_3_pin",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 75,
+      "symbol": "com_level_output_4_pin",
+      "name": "Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 76,
+      "symbol": "com_deleted_18",
+      "name": "com_deleted_18",
+      "pins": [],
+      "developer": true,
+      "creatable": false
+    },
+    {
+      "kind": 77,
+      "symbol": "com_level_output_counter",
+      "name": "Counter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 78,
+      "symbol": "com_custom",
+      "name": "com_custom",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 79,
+      "symbol": "com_cc_input",
+      "name": "Input Pin",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 80,
+      "symbol": "com_cc_input_buffer",
+      "name": "com_cc_input_buffer",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 32767,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 32767,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 81,
+      "symbol": "com_cc_output",
+      "name": "Output Pin",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 82,
+      "symbol": "com_probe_memory_bit",
+      "name": "Memory Probe (bit)",
+      "pins": [],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 83,
+      "symbol": "com_probe_memory_word",
+      "name": "Memory Probe",
+      "pins": [],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 84,
+      "symbol": "com_probe_wire_bit",
+      "name": "Wire Probe (bit)",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -2,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 85,
+      "symbol": "com_probe_wire_word",
+      "name": "Wire Probe",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 86,
+      "symbol": "com_deleted_20",
+      "name": "com_deleted_20",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 87,
+      "symbol": "com_halt",
+      "name": "Halt",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 88,
+      "symbol": "com_deleted_1",
+      "name": "com_deleted_1",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 89,
+      "symbol": "com_segment_display",
+      "name": "7 Segment Display",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -3,
+          "width": 8,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 90,
+      "symbol": "com_static_value",
+      "name": "Static Value",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 64,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 3,
+          "y": 1,
+          "width": 9223372036854775803,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 91,
+      "symbol": "com_screen",
+      "name": "Screen",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -26,
+          "y": -19,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -26,
+          "y": -18,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -26,
+          "y": -17,
+          "width": 64,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 92,
+      "symbol": "com_time",
+      "name": "Time",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 64,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 93,
+      "symbol": "com_input_event",
+      "name": "Input events",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -25,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -26,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -26,
+          "y": 0,
+          "width": 16,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 25,
+          "y": -2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 26,
+          "y": -1,
+          "width": 8,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 26,
+          "y": 0,
+          "width": 24,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 94,
+      "symbol": "com_static_eval",
+      "name": "Static Evaluator",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 64,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 2,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 95,
+      "symbol": "com_verilog_input",
+      "name": "Verilog Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 96,
+      "symbol": "com_verilog_output",
+      "name": "Verilog Output",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": true,
+      "creatable": true
+    },
+    {
+      "kind": 97,
+      "symbol": "com_maker_word_4",
+      "name": "Word Maker",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 98,
+      "symbol": "com_maker_word_8",
+      "name": "Word Maker",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -3,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 4,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 5,
+          "x": -1,
+          "y": 2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 6,
+          "x": -1,
+          "y": 3,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 7,
+          "x": -1,
+          "y": 4,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 99,
+      "symbol": "com_splitter_word_4",
+      "name": "Splitter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775805,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 2,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 100,
+      "symbol": "com_splitter_word_8",
+      "name": "Splitter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775804,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -3,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": -2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 4,
+          "x": 1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 5,
+          "x": 1,
+          "y": 2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 6,
+          "x": 1,
+          "y": 3,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 7,
+          "x": 1,
+          "y": 4,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 101,
+      "symbol": "com_static_indexer",
+      "name": "Static Indexer",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 102,
+      "symbol": "com_deleted_7",
+      "name": "com_deleted_7",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 103,
+      "symbol": "com_deleted_8",
+      "name": "com_deleted_8",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 104,
+      "symbol": "com_inc",
+      "name": "Increment",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 105,
+      "symbol": "com_deleted_19",
+      "name": "com_deleted_19",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 106,
+      "symbol": "com_cc_level_input",
+      "name": "Input",
+      "pins": [
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 4,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 107,
+      "symbol": "com_deleted_9",
+      "name": "com_deleted_9",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 108,
+      "symbol": "com_mod",
+      "name": "Modulo",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 109,
+      "symbol": "com_splitter_bit_2",
+      "name": "Splitter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 2,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 110,
+      "symbol": "com_splitter_bit_4",
+      "name": "Splitter",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": 0,
+          "width": 4,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 1,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 2,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 3,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 111,
+      "symbol": "com_maker_bit_2",
+      "name": "Maker",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 2,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 112,
+      "symbol": "com_maker_bit_4",
+      "name": "Maker",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 2,
+          "width": 1,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 4,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 113,
+      "symbol": "com_deleted_10",
+      "name": "com_deleted_10",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 114,
+      "symbol": "com_concatenator_2",
+      "name": "Concatenator",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 115,
+      "symbol": "com_concatenator_4",
+      "name": "Concatenator",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 116,
+      "symbol": "com_concatenator_8",
+      "name": "Concatenator",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -1,
+          "y": -3,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 3,
+          "x": -1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 4,
+          "x": -1,
+          "y": 1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 5,
+          "x": -1,
+          "y": 2,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 6,
+          "x": -1,
+          "y": 3,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 7,
+          "x": -1,
+          "y": 4,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 1,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 117,
+      "symbol": "com_static_indexer_config",
+      "name": "Auto Static Indexer",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 1,
+          "x": -1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 2,
+          "x": 1,
+          "y": -1,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 2,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 118,
+      "symbol": "com_ram",
+      "name": "RAM",
+      "pins": [],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 119,
+      "symbol": "com_delay_line_word_config",
+      "name": "Auto Delay Line",
+      "pins": [
+        {
+          "direction": "in",
+          "index": 0,
+          "x": 0,
+          "y": -2,
+          "width": 0,
+          "hidden": false
+        },
+        {
+          "direction": "out",
+          "index": 0,
+          "x": 3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": false
+        },
+        {
+          "direction": "in",
+          "index": 0,
+          "x": -3,
+          "y": 0,
+          "width": 9223372036854775807,
+          "hidden": true
+        }
+      ],
+      "developer": false,
+      "creatable": true
+    },
+    {
+      "kind": 120,
+      "symbol": "com_deleted_11",
+      "name": "com_deleted_11",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 121,
+      "symbol": "com_deleted_12",
+      "name": "com_deleted_12",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 122,
+      "symbol": "com_deleted_13",
+      "name": "com_deleted_13",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 123,
+      "symbol": "com_deleted_14",
+      "name": "com_deleted_14",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    },
+    {
+      "kind": 124,
+      "symbol": "com_deleted_15",
+      "name": "com_deleted_15",
+      "pins": [],
+      "developer": false,
+      "creatable": false
+    }
+  ]
+}

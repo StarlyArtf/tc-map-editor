@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+!tools/TCLevelEditor.spec
+.pytest_cache/
+.editor/
+pip-unpack-*/
+tmp*/
+
+# Local projects, sessions, credentials and build reports
+*.log
+.ruff_cache/
+.superpowers/
+.env
+.env.*
+agent-session*.json
+session.json
+*.tclevel.json
+*.dll
+*.exe
+*.zip
+*.whl
+*.egg-info/
+src/tclevel/data/app-logo-original.png
+
+# Local game data stays out of Git. Only manifests are versioned.
+src/tclevel/data/templates/native_campaign/
+src/tclevel/data/templates/native_bootstrap/*/
+src/tclevel/data/templates/native_tools/*/
+docs/superpowers/
+docs/*-2026-*/

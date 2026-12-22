@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "game_version": "2.1.344",
+  "source": "Original Turing Complete campaign: foundry and sandbox",
+  "sha256": {
+    "foundry/circuit.data": "e9f0b1930c68165e0cd2e64860aead1566aed86eb63ba0a0ddac8cbd97e15208",
+    "foundry/meta.txt": "3f3563dd1569443f2c67643b57cabaed93145dce115024d5823f55e526bb81e9",
+    "foundry/test.si": "f39994a777e1919c91870aaccf176aecae81688555a25a6e19f04bf7ecdd5f8f",
+    "sandbox/meta.txt": "27750506bbd807b0846a9ac8dd514270932eeb9cc9d37505db09245ad4ffbb40",
+    "sandbox/test.si": "0af5eebba90c42cac6dc1b97f3b06ef89aaa52a0707999d41717d8418f8550ea"
+  }
+}
