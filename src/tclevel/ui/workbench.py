@@ -12,12 +12,12 @@ from PySide6.QtGui import QAction,QKeySequence,QColor,QIcon,QPainter,QPen,QPixma
 from PySide6.QtWidgets import (QApplication,QMainWindow,QDialog,QDialogButtonBox,QWidget,QVBoxLayout,QHBoxLayout,
     QLabel,QPushButton,QLineEdit,QFileDialog,QSplitter,QTreeWidget,QTreeWidgetItem,QTabBar,QTabWidget,
     QComboBox,QListWidget,QListWidgetItem,QFormLayout,QCheckBox,QInputDialog,QProgressDialog,QDockWidget,QListView,
-    QScrollArea,QFrame,QMenu)
+    QScrollArea,QFrame,QMenu,QStackedWidget)
 from .theme import STYLE,icon,theme_color
 from .message_box import EditorMessageBox as QMessageBox
 from .branding import application_icon
 from .native_canvas import NativeCircuitView,CELL
-from ..project import Project,ProjectError,SessionStore,validate_text_filename
+from ..project import Project,ProjectError,SessionStore,validate_text_filename,atomic_write
 from ..workspace import Workspace
 from ..exporting import export_campaign,campaign_export_directory,reference_impact,rename_level,delete_level,apply_unlock_rule
 from ..catalog import discover_component_sprites
@@ -38,6 +38,7 @@ from .circuit_transfer import CircuitTransferDialog
 from .ram_settings import RAMSettingsEditor
 from .special_settings import SpecialSettingsEditor,SUPPORTED_KINDS as SPECIAL_SETTINGS_KINDS
 from .project_tree_sort import ProjectTreeSort
+from .start_page import StartPage
 
 
 def button(text,slot,primary=False):
@@ -234,12 +235,16 @@ class MainWindow(EditorWindow):
         self.palette_icon_cache={};self.inspected_component_id=None;self.component_snapshot=None;self.applying_component=False
         self.export_jobs={};self.export_serial=0;self._closing=False
         self.settings=SessionStore(settings_path or session_path('TCLevelEditor'))
+        self.recent_projects_file=self.settings.path.with_name('recent-projects.json')
         self.compact_layout=False;self._last_compact_layout=False
         self._actions();self._menus()
         self.title_bar=WindowTitleBar(self);self.project_title=self.title_bar.project_button;self.setMenuWidget(self.title_bar)
         self.main_menu_action=QAction('主菜单',self);self.main_menu_action.setShortcut('F10');self.main_menu_action.triggered.connect(self.title_bar.menu_button.showMenu);self.addAction(self.main_menu_action)
         root=QWidget();layout=QVBoxLayout(root);layout.setContentsMargins(0,0,0,0);layout.setSpacing(0);self.setCentralWidget(root)
-        self.splitter=QSplitter();self.splitter.setHandleWidth(8);layout.addWidget(self.splitter,1);self._tree()
+        self.main_stack=QStackedWidget();layout.addWidget(self.main_stack,1)
+        self.start_page=StartPage();self.start_page.new_requested.connect(self.choose_project);self.start_page.open_requested.connect(self.open_project);self.start_page.recent_requested.connect(self.open_recent_project)
+        self.main_stack.addWidget(self.start_page)
+        self.splitter=QSplitter();self.splitter.setHandleWidth(8);self.main_stack.addWidget(self.splitter);self._tree()
         center=QWidget();column=QVBoxLayout(center);column.setContentsMargins(0,0,0,0);column.setSpacing(0)
         self.document_tabs=DocumentTabBar()
         self.document_tabs.currentChanged.connect(self._tab_selected);self.document_tabs.tabCloseRequested.connect(lambda i:self.close_document(self.document_tabs.tabData(i)))
@@ -270,6 +275,7 @@ class MainWindow(EditorWindow):
         self.settings_dialog=None
         self.appearance=EditorAppearance(self,self.settings.path.with_name('editor-settings.json'))
         self._apply_responsive_layout()
+        self.show_start_page()
     def record_activity(self,message):
         if not message:return
         state='success' if message.startswith('已') or any(word in message for word in ('通过','完成','成功','已保存','已导出','已导入')) else (
@@ -279,6 +285,34 @@ class MainWindow(EditorWindow):
         self.activity_label.setText(('✓ ' if state=='success' else '! ')+display)
         self.activity_label.setToolTip(message);self.activity_label.setProperty('activityState',state)
         self.activity_label.style().unpolish(self.activity_label);self.activity_label.style().polish(self.activity_label)
+    def _load_recent_entries(self):
+        try:
+            payload=json.loads(self.recent_projects_file.read_text(encoding='utf-8'))
+            entries=payload.get('projects',[]) if isinstance(payload,dict) else []
+        except (OSError,ValueError,TypeError):return []
+        result=[]
+        for entry in entries:
+            if not isinstance(entry,dict):continue
+            manifest=str(entry.get('manifest',''))
+            if manifest:result.append({'manifest':manifest,'name':str(entry.get('name') or Path(manifest).parent.name)})
+        return result[:6]
+    def show_start_page(self):
+        self.start_page.set_recent_projects([dict(entry,exists=Path(entry['manifest']).is_file()) for entry in self._load_recent_entries()])
+        for action in (self.compile_action,self.save_action,self.save_all_action,self.export_action,self.undo_action,self.redo_action):action.setEnabled(False)
+        self.main_stack.setCurrentWidget(self.start_page);self.refresh_title();self.statusBar().clearMessage()
+    def _remember_recent_project(self,project):
+        manifest=str(Path(project.manifest).resolve());entry={'manifest':manifest,'name':project.name}
+        entries=[item for item in self._load_recent_entries() if os.path.normcase(item['manifest'])!=os.path.normcase(manifest)]
+        entries.insert(0,entry)
+        try:atomic_write(self.recent_projects_file,json.dumps({'version':1,'projects':entries[:6]},ensure_ascii=False,indent=2).encode('utf-8'))
+        except OSError:pass
+        self.start_page.set_recent_projects([dict(item,exists=Path(item['manifest']).is_file()) for item in entries[:6]])
+    def open_recent_project(self,manifest):
+        if not self.confirm_project_change():return
+        try:
+            self.load_project(Project.open(manifest))
+        except (ValueError,OSError) as error:
+            self.statusBar().showMessage(f'无法打开最近工程：{error}',12000)
     def _replace_page(self,index,widget,title):
         old=self.pages.widget(index);self.pages.removeTab(index);self.pages.insertTab(index,widget,title);old.deleteLater()
     def open_shared_resources(self,folder=''):
@@ -357,7 +391,7 @@ class MainWindow(EditorWindow):
         show_panels=(not compact) or self.adaptive_panels_action.isChecked()
         self.tree_panel.setVisible(show_panels);self.circuit_sidebar.setVisible(show_panels);self.blueprint.library_panel.setVisible(show_panels);self.designer.property_scroll.setVisible(show_panels)
         self.properties.set_compact_layout(compact)
-        if compact and not self._last_compact_layout:
+        if compact and not self._last_compact_layout and not (hasattr(self,'main_stack') and self.main_stack.currentWidget() is self.start_page):
             self.statusBar().showMessage('窗口较窄，工程树与工具侧栏已收起；按 F7 可临时显示。',8000)
         self._last_compact_layout=compact
     def resizeEvent(self,event):
@@ -599,6 +633,8 @@ class MainWindow(EditorWindow):
         self.refresh_title()
         self.tab_menus.load_state(self.model.views.get('tab_preferences',{}))
         self.problem_update_timer.start()
+        self.save_all_action.setEnabled(True);self.export_action.setEnabled(True)
+        self.main_stack.setCurrentWidget(self.splitter);self._remember_recent_project(project)
     def refresh_tree(self):
         self.tree.clear()
         if not self.project:return

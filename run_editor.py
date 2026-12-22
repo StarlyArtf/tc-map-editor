@@ -27,14 +27,10 @@ def main():
             if welcome.exec()!=QDialog.Accepted:return 0
             window.load_project(welcome.project)
     else:
-        from tclevel.ui.workbench import MainWindow,ProjectWizard
+        from tclevel.ui.workbench import MainWindow
         from tclevel.project import Project
         window=MainWindow()
         if args.project:window.load_project(Project.open(args.project))
-        elif not window.restore_session():
-            welcome=ProjectWizard(appearance=window.appearance)
-            if welcome.exec()!=QDialog.Accepted:return 0
-            window.load_project(welcome.project)
     if args.agent_session:
         if args.demo or args.preview:parser.error('--agent-session requires the standard editor')
         from tclevel.agent.gui import install

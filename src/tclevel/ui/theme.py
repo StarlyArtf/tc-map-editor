@@ -13,6 +13,31 @@ GOLD = '#d8af70'
 STYLE = '''
 QWidget { color: #e0e8f2; font-family: "Microsoft YaHei UI", "Segoe UI"; font-size: 13px; }
 QMainWindow, QDialog { background: #171e29; }
+QWidget#startPage, QWidget#startScroll, QWidget#startSurface { background: #151d29; }
+QLabel#startLogo { background: #203449; border: 1px solid #36536b; border-radius: 12px; }
+QLabel#startTitle { color: #f1f7fc; font-family: "Segoe UI", "Microsoft YaHei UI"; font-size: 34px; font-weight: 600; }
+QLabel#startProduct { color: #77c7d8; font-size: 14px; font-weight: 600; }
+QLabel#startLead { color: #c4d2e1; font-size: 16px; }
+QFrame#startFeature { background: #192838; border: none; border-left: 2px solid #4ba6ba; border-radius: 0px; }
+QLabel#startFeatureTitle { color: #d9e8f3; font-size: 14px; font-weight: 600; }
+QLabel#startFeatureBody { color: #91a6bc; font-size: 13px; }
+QPushButton#startPrimary { background: #3d8ea3; color: #f5fcff; border: 1px solid #73c7d8; border-radius: 6px; padding: 10px 22px; font-size: 15px; font-weight: 600; }
+QPushButton#startPrimary:hover { background: #4ea1b6; border-color: #9eddea; }
+QPushButton#startPrimary:pressed { background: #2f788a; }
+QPushButton#startSecondary { background: #223247; color: #dce9f4; border: 1px solid #465d76; border-radius: 6px; padding: 10px 22px; font-size: 15px; }
+QPushButton#startSecondary:hover { background: #2d435c; border-color: #708ca8; }
+QLabel#startShortcut { color: #71879e; font-size: 12px; }
+QLabel#startFootnote { color: #687d93; font-size: 12px; }
+QFrame#startRecentPanel { background: #1c2939; border: 1px solid #334a61; border-radius: 10px; }
+QLabel#startPanelTitle { color: #e3edf6; font-size: 19px; font-weight: 600; }
+QLabel#startPanelCaption { color: #8299b0; font-size: 13px; }
+QPushButton#startRecentItem { background: #223348; color: #d8e6f1; border: 1px solid #365069; border-radius: 7px; padding: 10px 14px; min-height: 48px; text-align: left; }
+QPushButton#startRecentItem:hover { background: #2b435b; border-color: #5c849f; }
+QPushButton#startRecentItem:disabled { color: #6e8093; background: #1d2b3b; border-color: #2a3b4d; }
+QLabel#startEmpty { color: #8298ae; background: #192534; border: 1px dashed #3a5168; border-radius: 8px; padding: 28px 16px; }
+QFrame#startHelp { background: #182636; border: 1px solid #2e465d; border-radius: 7px; }
+QLabel#startHelpTitle { color: #cbdce9; font-size: 13px; font-weight: 600; }
+QLabel#startHelpBody { color: #8399ae; font-size: 12px; }
 QWidget#panel { background: #202a38; }
 QWidget#workspaceHeader { background: #1d2735; border-bottom: 1px solid #354051; }
 QLabel#muted { color: #91a2ba; }
