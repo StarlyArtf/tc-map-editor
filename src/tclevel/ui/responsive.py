@@ -3,6 +3,11 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame,QScrollArea,QSizePolicy,QWidget
 
 
+def toolbar_separator():
+    line=QFrame();line.setObjectName('toolbarSeparator');line.setFrameShape(QFrame.VLine);line.setFrameShadow(QFrame.Plain)
+    return line
+
+
 def scrollable_toolbar(content):
     if not isinstance(content,QWidget):
         widget=QWidget();widget.setLayout(content);content=widget

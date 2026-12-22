@@ -1,0 +1,22 @@
+/* XPM */
+static const char *check_xpm[] = {
+"16 16 2 1",
+"  c None",
+"X c #ffffff",
+"                ",
+"                ",
+"                ",
+"            XX  ",
+"           XX   ",
+"          XX    ",
+"         XX     ",
+"  XX    XX      ",
+"  XXX  XX       ",
+"   XXXXXX       ",
+"    XXXX        ",
+"     XX         ",
+"                ",
+"                ",
+"                ",
+"                "
+};

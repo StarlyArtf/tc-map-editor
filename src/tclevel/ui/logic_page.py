@@ -16,7 +16,7 @@ from .logic_variables import VariablePanel
 from .blueprint_jobs import BlueprintCheckJob
 from .script import CodeEditor
 from .connection_dialog import ConnectionDialog
-from .responsive import scrollable_toolbar
+from .responsive import scrollable_toolbar,toolbar_separator
 from ..simplex import build_context
 from ..inherited_io import resolve_level_io
 from ..script_source import script_for_level
@@ -62,9 +62,12 @@ class LogicPage(QWidget):
         split.addWidget(left)
         center=QWidget();cv=QVBoxLayout(center);cv.setContentsMargins(0,0,0,0)
         tools=QHBoxLayout();fit=QPushButton('适合画布');fit.clicked.connect(lambda:self.canvas.fit_all());tools.addWidget(fit)
+        self.zoom_out_button=QPushButton('−');self.zoom_out_button.setToolTip('缩小蓝图');self.zoom_out_button.setAccessibleName('缩小蓝图');self.zoom_out_button.setFixedWidth(36);tools.addWidget(self.zoom_out_button)
+        self.zoom_label=QLabel('100%');self.zoom_label.setObjectName('zoomReadout');self.zoom_label.setAlignment(Qt.AlignCenter);self.zoom_label.setMinimumWidth(48);self.zoom_label.setToolTip('当前蓝图缩放比例');tools.addWidget(self.zoom_label)
+        self.zoom_in_button=QPushButton('＋');self.zoom_in_button.setToolTip('放大蓝图');self.zoom_in_button.setAccessibleName('放大蓝图');self.zoom_in_button.setFixedWidth(36);tools.addWidget(self.zoom_in_button);tools.addWidget(toolbar_separator())
         undo=QPushButton('撤销');undo.clicked.connect(self.undo);tools.addWidget(undo)
         self.layout_button=QPushButton('布局模式');self.layout_button.setCheckable(True);self.layout_button.setStyleSheet('QPushButton:checked { background:#2e6172; border-color:#67ced9; }');self.layout_button.toggled.connect(self.request_layout_mode);tools.addWidget(self.layout_button)
-        redo=QPushButton('重做');redo.clicked.connect(self.redo);tools.addWidget(redo);arrange=QPushButton('整理节点');arrange.clicked.connect(lambda:self.canvas.edit('整理节点',lambda g:arrange_nodes(g,self.functions.currentData())) and self.canvas.fit_all());tools.addWidget(arrange);tools.addStretch()
+        redo=QPushButton('重做');redo.clicked.connect(self.redo);tools.addWidget(redo);arrange=QPushButton('整理节点');arrange.clicked.connect(lambda:self.canvas.edit('整理节点',lambda g:arrange_nodes(g,self.functions.currentData())) and self.canvas.fit_all());tools.addWidget(arrange);tools.addWidget(toolbar_separator());tools.addStretch()
         connection_button=QPushButton('键盘连线…');connection_button.clicked.connect(self.show_keyboard_connections);tools.insertWidget(tools.count()-1,connection_button)
         compiler=QPushButton('编译器')
         menu=QMenu(compiler)
@@ -74,7 +77,7 @@ class LogicPage(QWidget):
         menu.addAction('恢复自动选择',lambda:self.select_compiler(True))
         compiler.setMenu(menu);tools.insertWidget(tools.count()-1,compiler)
         cv.addWidget(scrollable_toolbar(tools));vertical=QSplitter(Qt.Vertical);cv.addWidget(vertical,1)
-        self.canvas=LogicCanvas();self.canvas.selection_changed.connect(self.show_properties);self.canvas.layout_changed.connect(self.layout_changed);self.canvas.document_changed.connect(self.graph_changed);self.canvas.error.connect(self.status.setText);self.canvas.layout_mode_changed.connect(self.layout_mode_changed);vertical.addWidget(self.canvas)
+        self.canvas=LogicCanvas();self.canvas.selection_changed.connect(self.show_properties);self.canvas.layout_changed.connect(self.layout_changed);self.canvas.document_changed.connect(self.graph_changed);self.canvas.error.connect(self.status.setText);self.canvas.layout_mode_changed.connect(self.layout_mode_changed);self.canvas.zoom_changed.connect(self.update_zoom_readout);self.zoom_out_button.clicked.connect(lambda:self.canvas.zoom_by(1/1.15));self.zoom_in_button.clicked.connect(lambda:self.canvas.zoom_by(1.15));vertical.addWidget(self.canvas)
         tabs=QTabWidget();self.source_tabs=tabs;self.code=CodeEditor();self.code.setReadOnly(False);self.code.textChanged.connect(self.code_edited);tabs.addTab(self.code,'Simplex（可直接编写，自动同步）')
         self.diagnostics=QTreeWidget();self.diagnostics.setHeaderLabels(['位置','说明']);self.diagnostics.itemActivated.connect(self.jump_diagnostic);tabs.addTab(self.diagnostics,'诊断')
         vertical.addWidget(tabs);vertical.setSizes([550,220]);split.addWidget(center)
@@ -86,6 +89,9 @@ class LogicPage(QWidget):
 
     @property
     def has_pending_properties(self):return self.pending_property is not None
+
+    def update_zoom_readout(self):
+        self.zoom_label.setText(f'{self.canvas.transform().m11()*100:.0f}%')
 
     def queue_property_edit(self,label,mutation,auto=True,delay=0,message=None,key=None):
         if self.applying_properties or not self.logic:return

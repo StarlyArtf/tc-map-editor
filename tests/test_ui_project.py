@@ -204,6 +204,9 @@ class NativeProjectUITests(unittest.TestCase):
     def test_right_sidebar_scrolls_instead_of_overlapping_at_minimum_window_size(self):
         self.window.resize(860,560);self.window.show();self.app.processEvents()
         self.assertIsInstance(self.window.side_scroll,QScrollArea)
+        self.assertTrue(self.window.circuit_sidebar.isHidden())
+        self.window.adaptive_panels_action.trigger();self.app.processEvents()
+        self.assertTrue(self.window.circuit_sidebar.isVisible())
         self.assertTrue(self.window.palette.isVisibleTo(self.window.circuit_sidebar))
         self.assertFalse(self.window.component_properties.isVisibleTo(self.window.circuit_sidebar))
         self.window.circuit_sidebar.setCurrentIndex(1);self.app.processEvents()

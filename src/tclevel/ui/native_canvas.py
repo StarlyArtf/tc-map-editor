@@ -71,15 +71,15 @@ class NativeNode(QGraphicsObject):
                 p.setBrush(Qt.NoBrush);p.setPen(QPen(QColor('#65c4d9'),1));p.drawRect(self.selection_rect)
             if self.is_level:
                 label=self.selection_rect.adjusted(CELL*.25,CELL*.35,-CELL*.25,-CELL*.35)
-                p.setPen(theme_color('#e0e8f2',self.view));p.setFont(QFont('Microsoft YaHei UI',7))
+                p.setPen(theme_color('#e0e8f2',self.view));p.setFont(QFont('Microsoft YaHei UI',9))
                 p.drawText(label.adjusted(3,2,-3,-2),Qt.AlignCenter|Qt.TextWordWrap,self.name[:32])
         else:
             p.setBrush(theme_color('#293c4d' if self.is_level else '#263548',self.view))
             p.setPen(QPen(QColor('#65c4d9' if self.isSelected() else ('#be757b' if self.immutable else '#61758e')),2 if self.isSelected() else 1))
-            p.drawRoundedRect(self.body,5,5);p.setPen(theme_color('#e0e8f2',self.view));p.setFont(QFont('Microsoft YaHei UI',8))
+            p.drawRoundedRect(self.body,5,5);p.setPen(theme_color('#e0e8f2',self.view));p.setFont(QFont('Microsoft YaHei UI',9))
             p.drawText(self.body.adjusted(3,3,-3,-3),Qt.AlignCenter|Qt.TextWordWrap,self.name[:32])
         if not self.preview:
-            p.setPen(theme_color('#8ba1ba',self.view));p.setFont(QFont('Consolas',6))
+            p.setPen(theme_color('#8ba1ba',self.view));p.setFont(QFont('Consolas',7))
             p.drawText(self.bounds.adjusted(0,0,0,-1),Qt.AlignBottom|Qt.AlignHCenter,str(self.identity)[-7:])
     def mousePressEvent(self,event):
         super().mousePressEvent(event)

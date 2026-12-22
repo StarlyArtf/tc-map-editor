@@ -32,6 +32,7 @@ a = Analysis(
     binaries=[], datas=[(str(root/'src/tclevel/data/components.json'),'tclevel/data'),
                          (str(root/'src/tclevel/data/app-logo.png'),'tclevel/data'),
                          (str(root/'src/tclevel/data/app.ico'),'tclevel/data'),
+                         (str(root/'src/tclevel/data/check.xpm'),'tclevel/data'),
                          (str(root/'src/tclevel/data/templates/campaign-files.json'),'tclevel/data/templates'),
                          (str(root/'src/tclevel/data/templates/native_bootstrap/manifest.json'),'tclevel/data/templates/native_bootstrap'),
                          (str(root/'src/tclevel/data/templates/native_tools/manifest.json'),'tclevel/data/templates/native_tools')], hiddenimports=[], hookspath=[], hooksconfig={},

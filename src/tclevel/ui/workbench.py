@@ -29,7 +29,7 @@ from .property_controls import ChoiceComboBox,IntegerLineEdit
 from .native_designer import NativeUIDesigner
 from .logic_page import LogicPage
 from .blueprint_jobs import BlueprintExportJob
-from .responsive import scrollable_toolbar
+from .responsive import scrollable_toolbar,toolbar_separator
 from .window_chrome import EditorWindow,EditorDialog,WindowTitleBar,DocumentTabBar
 from .editor_tabs import TabMenus
 from .editor_settings import EditorAppearance,EditorSettingsDialog
@@ -234,11 +234,12 @@ class MainWindow(EditorWindow):
         self.palette_icon_cache={};self.inspected_component_id=None;self.component_snapshot=None;self.applying_component=False
         self.export_jobs={};self.export_serial=0;self._closing=False
         self.settings=SessionStore(settings_path or session_path('TCLevelEditor'))
+        self.compact_layout=False;self._last_compact_layout=False
         self._actions();self._menus()
         self.title_bar=WindowTitleBar(self);self.project_title=self.title_bar.project_button;self.setMenuWidget(self.title_bar)
         self.main_menu_action=QAction('主菜单',self);self.main_menu_action.setShortcut('F10');self.main_menu_action.triggered.connect(self.title_bar.menu_button.showMenu);self.addAction(self.main_menu_action)
         root=QWidget();layout=QVBoxLayout(root);layout.setContentsMargins(0,0,0,0);layout.setSpacing(0);self.setCentralWidget(root)
-        self.splitter=QSplitter();layout.addWidget(self.splitter,1);self._tree()
+        self.splitter=QSplitter();self.splitter.setHandleWidth(8);layout.addWidget(self.splitter,1);self._tree()
         center=QWidget();column=QVBoxLayout(center);column.setContentsMargins(0,0,0,0);column.setSpacing(0)
         self.document_tabs=DocumentTabBar()
         self.document_tabs.currentChanged.connect(self._tab_selected);self.document_tabs.tabCloseRequested.connect(lambda i:self.close_document(self.document_tabs.tabData(i)))
@@ -262,9 +263,22 @@ class MainWindow(EditorWindow):
         self.problem_update_timer.timeout.connect(self.update_live_problems);self._budget_status_message=''
         self.tab_menus=TabMenus(self)
         self.splitter.addWidget(center);self.splitter.setSizes([245,1285]);self.statusBar().showMessage('请选择一个原版关卡工程。')
+        self.activity_label=QLabel('就绪');self.activity_label.setObjectName('activityState')
+        self.activity_label.setProperty('activityState','ready');self.activity_label.setMaximumWidth(360)
+        self.statusBar().addPermanentWidget(self.activity_label);self.statusBar().messageChanged.connect(self.record_activity)
         self.refresh_title()
         self.settings_dialog=None
         self.appearance=EditorAppearance(self,self.settings.path.with_name('editor-settings.json'))
+        self._apply_responsive_layout()
+    def record_activity(self,message):
+        if not message:return
+        state='success' if message.startswith('已') or any(word in message for word in ('通过','完成','成功','已保存','已导出','已导入')) else (
+            'warning' if any(word in message for word in ('失败','错误','无法','拒绝','未找到')) else None)
+        if state is None:return
+        compact=' '.join(message.split());display=compact if len(compact)<=30 else compact[:29]+'…'
+        self.activity_label.setText(('✓ ' if state=='success' else '! ')+display)
+        self.activity_label.setToolTip(message);self.activity_label.setProperty('activityState',state)
+        self.activity_label.style().unpolish(self.activity_label);self.activity_label.style().polish(self.activity_label)
     def _replace_page(self,index,widget,title):
         old=self.pages.widget(index);self.pages.removeTab(index);self.pages.insertTab(index,widget,title);old.deleteLater()
     def open_shared_resources(self,folder=''):
@@ -300,6 +314,9 @@ class MainWindow(EditorWindow):
         self.undo_action=action('撤销',self.undo,'Ctrl+Z');self.redo_action=action('重做',self.redo,'Ctrl+Y')
         self.problem_action=QAction('工程提示',self);self.problem_action.setCheckable(True);self.problem_action.setChecked(True)
         self.focus_action=QAction('专注编辑模式（隐藏侧栏与源码）',self);self.focus_action.setShortcut('F6');self.focus_action.setCheckable(True);self.focus_action.toggled.connect(self.set_focus_mode);self.focus_panels={}
+        self.adaptive_panels_action=QAction('显示工程与工具侧栏',self);self.adaptive_panels_action.setShortcut('F7')
+        self.adaptive_panels_action.setCheckable(True);self.adaptive_panels_action.setToolTip('窄窗口默认收起侧栏；按 F7 临时显示工程树、元件库、节点库与属性栏。')
+        self.adaptive_panels_action.triggered.connect(self._apply_responsive_layout)
         self.exit_wiring_action=action('退出布线',lambda:self.circuit_view.set_link_mode(False),'Esc')
         self.exit_wiring_action.setEnabled(False);self.addAction(self.exit_wiring_action)
     def _menus(self):
@@ -309,7 +326,7 @@ class MainWindow(EditorWindow):
         menu=add_menu('工程');menu.addActions([self.new_action,self.open_action,self.save_action,self.save_all_action,self.export_action]);menu.addSeparator();menu.addAction('退出',self.close)
         menu=add_menu('关卡');menu.addAction('新建关卡…',self.new_level);menu.addAction('复制当前关卡…',self.copy_level);menu.addAction('更改目录 ID…',self.rename_current_level);menu.addAction('删除当前关卡…',self.delete_current_level);menu.addAction('恢复已删除关卡…',self.restore_level)
         menu=add_menu('编辑');menu.addActions([self.undo_action,self.redo_action]);menu.addSeparator();menu.addAction('复制元件',lambda:self.circuit_view.copy_selection());menu.addAction('粘贴元件',lambda:self.circuit_view.paste_selection())
-        menu=add_menu('视图');menu.addAction('适合电路',lambda:self.circuit_view.fit_all());menu.addAction(self.problem_action);menu.addAction(self.focus_action)
+        menu=add_menu('视图');menu.addAction('适合电路',lambda:self.circuit_view.fit_all());menu.addAction(self.problem_action);menu.addAction(self.focus_action);menu.addAction(self.adaptive_panels_action)
         menu.addSeparator();menu.addAction(self.settings_action)
     def open_editor_settings(self):
         if self.settings_dialog is None:self.settings_dialog=EditorSettingsDialog(self.appearance,self)
@@ -327,6 +344,25 @@ class MainWindow(EditorWindow):
             self.blueprint.property_scroll.setVisible(len(self.blueprint.canvas.selected_nodes())==1)
             self.designer.update_source_visibility()
             self.focus_panels={}
+            self._apply_responsive_layout()
+    def _apply_responsive_layout(self,*_):
+        if not hasattr(self,'tree_panel') or not hasattr(self,'circuit_sidebar'):return
+        compact=self.width()<1120
+        if compact!=self.compact_layout:
+            self.compact_layout=compact
+            if compact:self.adaptive_panels_action.setChecked(False)
+        if not compact:self.adaptive_panels_action.setChecked(False)
+        self.adaptive_panels_action.setEnabled(compact and not self.focus_action.isChecked())
+        if self.focus_action.isChecked():return
+        show_panels=(not compact) or self.adaptive_panels_action.isChecked()
+        self.tree_panel.setVisible(show_panels);self.circuit_sidebar.setVisible(show_panels);self.blueprint.library_panel.setVisible(show_panels);self.designer.property_scroll.setVisible(show_panels)
+        self.properties.set_compact_layout(compact)
+        if compact and not self._last_compact_layout:
+            self.statusBar().showMessage('窗口较窄，工程树与工具侧栏已收起；按 F7 可临时显示。',8000)
+        self._last_compact_layout=compact
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,'adaptive_panels_action'):QTimer.singleShot(0,self._apply_responsive_layout)
     def _problem_dock(self):
         self.problem_dock=QDockWidget('工程提示',self);self.problem_dock.setObjectName('problemDock')
         self.problem_dock.setAllowedAreas(Qt.BottomDockWidgetArea);self.problem_dock.setFeatures(QDockWidget.DockWidgetClosable)
@@ -490,12 +526,13 @@ class MainWindow(EditorWindow):
     def _circuit_page(self):
         page=QWidget();layout=QVBoxLayout(page);layout.setContentsMargins(0,0,0,0);layout.setSpacing(0)
         bar=QWidget();bar.setObjectName('workspaceHeader');row=QHBoxLayout(bar)
-        row.addWidget(button('适合画布',lambda:self.circuit_view.fit_all()));row.addWidget(button('撤销',self.undo));row.addWidget(button('重做',self.redo));row.addWidget(button('旋转 R',lambda:self.circuit_view.rotate_selected()))
+        row.addWidget(button('适合画布',lambda:self.circuit_view.fit_all()));row.addWidget(button('撤销',self.undo));row.addWidget(button('重做',self.redo));row.addWidget(button('旋转 R',lambda:self.circuit_view.rotate_selected()));row.addWidget(toolbar_separator())
         self.link_button=QPushButton('布线');self.link_button.setCheckable(True);row.addWidget(self.link_button)
         self.erase_button=QPushButton('擦除');self.erase_button.setCheckable(True);self.erase_button.setToolTip('开启后按住左键连续擦除，一次拖动可一步撤销；Esc / 右键退出。');row.addWidget(self.erase_button)
-        row.addWidget(button('删除',lambda:self.circuit_view.delete_selection()));row.addWidget(button('前置解锁…',self.unlock_rule))
-        self.import_circuit_button=button('从其它关导入…',lambda:self.open_circuit_transfer('import'));row.addWidget(self.import_circuit_button)
-        self.export_circuit_button=button('导出到其它关…',lambda:self.open_circuit_transfer('export'));row.addWidget(self.export_circuit_button)
+        delete_button=button('删除',lambda:self.circuit_view.delete_selection());delete_button.setProperty('actionRole','danger');row.addWidget(delete_button)
+        row.addWidget(toolbar_separator());row.addWidget(button('前置解锁…',self.unlock_rule));row.addWidget(toolbar_separator())
+        self.import_circuit_button=button('导入其它关…',lambda:self.open_circuit_transfer('import'));row.addWidget(self.import_circuit_button)
+        self.export_circuit_button=button('导出其它关…',lambda:self.open_circuit_transfer('export'));row.addWidget(self.export_circuit_button)
         row.addStretch();self.zoom_label=QLabel('');row.addWidget(self.zoom_label);layout.addWidget(scrollable_toolbar(bar))
         self.wire_mode_notice=QLabel('布线模式 · 按住左键拖动绘制 · 拐点和分支自动分段，单击现有导线拆分 · Esc / 右键取消草稿并退出布线')
         self.wire_mode_notice.setObjectName('wireModeNotice');self.wire_mode_notice.setWordWrap(True);self.wire_mode_notice.hide()

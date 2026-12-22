@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButto
     QPlainTextEdit,QSplitter,QListWidget,QGraphicsScene,QGraphicsView,QGraphicsObject,QGraphicsItem,QFormLayout,
     QTableWidget,QTableWidgetItem,QFileDialog,QGroupBox,QScrollArea,QColorDialog,QGraphicsRectItem)
 from .script import CodeEditor
-from .responsive import scrollable_toolbar
+from .responsive import scrollable_toolbar,toolbar_separator
 from .property_controls import ChoiceComboBox,IntegerLineEdit
 from .layout_render import UIResources,WidgetRendering
 from .theme import theme_color
@@ -147,11 +147,12 @@ class NativeUIDesigner(QWidget):
             tile=QPushButton(title);tile.setCheckable(True);tile.setToolTip('点击后在画布选择放置位置；Esc / 右键取消。')
             tile.setStyleSheet('QPushButton:checked { background:#356577; border-color:#63bdd3; }')
             tile.clicked.connect(lambda checked=False,k=kind:self.toggle_placement(k));row.addWidget(tile);self.library_buttons[kind]=tile
+        row.addWidget(toolbar_separator())
         for title,slot in [('复制',self.copy_widget),('撤销',self.undo),('重做',self.redo)]:
             button=QPushButton(title);button.clicked.connect(slot);row.addWidget(button)
-        row.addStretch();self.snap=QCheckBox('吸附');self.snap.setChecked(True);row.addWidget(self.snap);self.grid_step=QSpinBox();self.grid_step.setRange(1,64);self.grid_step.setValue(1);self.grid_step.setFixedWidth(60);row.addWidget(self.grid_step);layout.addWidget(scrollable_toolbar(bar))
+        row.addWidget(toolbar_separator());row.addStretch();self.snap=QCheckBox('吸附');self.snap.setChecked(True);row.addWidget(self.snap);self.grid_step=QSpinBox();self.grid_step.setRange(1,64);self.grid_step.setValue(1);self.grid_step.setFixedWidth(60);row.addWidget(self.grid_step);layout.addWidget(scrollable_toolbar(bar))
         self.error_label=QLabel('');self.error_label.setWordWrap(True);self.error_label.setStyleSheet('color:#e3bb7a;padding:0 14px');layout.addWidget(self.error_label)
-        split=QSplitter();layout.addWidget(split,1)
+        split=QSplitter();self.main_split=split;layout.addWidget(split,1)
         center=QWidget();box=QVBoxLayout(center);box.setContentsMargins(12,0,12,8)
         controls=QHBoxLayout();self.resolution=ChoiceComboBox();self.resolution.setObjectName('kindSelector')
         for width,height in [(1200,800),(1280,720),(1920,1080),(2560,1440),(2560,1600)]:self.resolution.addItem(f'{width} × {height}',(width,height))
@@ -174,9 +175,11 @@ class NativeUIDesigner(QWidget):
         self.editor_splitter.addWidget(self.source_panel);self.editor_splitter.setStretchFactor(0,4);self.editor_splitter.setStretchFactor(1,1);self.source_panel.hide()
         self.source_toggle.toggled.connect(self.update_source_visibility);self.editor_splitter.splitterMoved.connect(self.capture_editor_sizes)
         hint=QLabel('点击控件库后移动鼠标、左键放置，Esc / 右键取消。选中后拖动四角等比缩放，Del 删除。原点位于底部面板中心；滚轮缩放、拖动空白平移。隐藏控件以半透明显示，运行时脚本可能改变显示。');hint.setWordWrap(True);hint.setObjectName('muted');box.addWidget(hint);split.addWidget(center)
-        scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setMinimumWidth(285);scroll.setMaximumWidth(440);body=QWidget();props=QVBoxLayout(body)
+        scroll=QScrollArea();self.property_scroll=scroll;scroll.setWidgetResizable(True);scroll.setMinimumWidth(285);scroll.setMaximumWidth(440);body=QWidget();props=QVBoxLayout(body)
         self.widgets=QListWidget();self.widgets.setMaximumHeight(155);self.widgets.currentRowChanged.connect(self.list_selected);props.addWidget(self.widgets)
         self.list_delete=QShortcut(QKeySequence(Qt.Key_Delete),self.widgets);self.list_delete.setContext(Qt.WidgetWithChildrenShortcut);self.list_delete.setAutoRepeat(False);self.list_delete.activated.connect(self.remove_widget)
+        self.selection_hint=QLabel('尚未选择控件\n请从上方控件库添加一个控件，或在画布中选择现有控件。')
+        self.selection_hint.setObjectName('emptyState');self.selection_hint.setWordWrap(True);self.selection_hint.setAlignment(Qt.AlignCenter);props.addWidget(self.selection_hint)
         self.form_body=QWidget();form=QFormLayout(self.form_body);self.fields={}
         for key,title in [('id','脚本 id'),('x','位置 X'),('y','位置 Y'),('size','字号'),('spacing_x','列间距'),('spacing_y','行间距'),('width','文本宽度'),('color','颜色'),('file','图片路径')]:
             if key in {'x','y','spacing_x','spacing_y'}:field=IntegerLineEdit(-100000,100000,title)
@@ -206,7 +209,9 @@ class NativeUIDesigner(QWidget):
         self.cells.currentCellChanged.connect(self.refresh_cell_localization_id)
         cell_buttons=QHBoxLayout()
         for title,slot in [('加行',self.add_row),('删行',self.remove_row),('加列',self.add_column),('删列',self.remove_column)]:
-            button=QPushButton(title);button.clicked.connect(slot);cell_buttons.addWidget(button)
+            button=QPushButton(title)
+            if title in {'删行','删列'}:button.setProperty('actionRole','danger')
+            button.clicked.connect(slot);cell_buttons.addWidget(button)
         self.cell_button_widget=QWidget();self.cell_button_widget.setLayout(cell_buttons);props.addWidget(self.cell_button_widget)
         self.impact_label=QLabel('');self.impact_label.setWordWrap(True);self.impact_label.setStyleSheet('color:#e3bb7a');props.addWidget(self.impact_label)
         self.apply_pending=QPushButton('确认修改，保留脚本供手动修正');self.apply_pending.clicked.connect(self.apply_pending_change);props.addWidget(self.apply_pending)
@@ -327,6 +332,10 @@ class NativeUIDesigner(QWidget):
         if not self.rebuilding and 0<=index<len(self.layout_document.widgets):self.select_widget(self.layout_document.widgets[index].uid)
     def refresh_properties(self):
         widget=self.selected_widget();self.updating=True;allowed=ATTRIBUTES.get(widget.kind,set()) if widget else set()
+        self.selection_hint.setText('请先修正 ui.txt 中的错误，再编辑控件。' if self.source_error else
+                                    '尚未选择控件\n请从上方控件库添加一个控件，或在画布中选择现有控件。')
+        self.selection_hint.setVisible(widget is None)
+        self.widgets.setVisible(bool(self.layout_document.widgets));self.form_body.setVisible(widget is not None);self.binding.setVisible(widget is not None)
         for key,field in self.fields.items():
             field.setEnabled(bool(widget and key in allowed and not self.source_error))
             value=widget.get(key,33 if key=='size' else (1000 if key=='width' else (18 if key=='spacing_x' else 0))) if widget else 0

@@ -240,7 +240,8 @@ class LogicEdgeItem(QGraphicsPathItem):
   return super().itemChange(change,value)
 
 class LogicCanvas(QGraphicsView):
- selection_changed=Signal(list);layout_changed=Signal();document_changed=Signal();error=Signal(str);layout_mode_changed=Signal(bool)
+ selection_changed=Signal(list);layout_changed=Signal();document_changed=Signal();error=Signal(str);layout_mode_changed=Signal(bool);zoom_changed=Signal()
+ MIN_READABLE_ZOOM=.55
  def __init__(self,parent=None):
   super().__init__(parent);self.setScene(QGraphicsScene(self));self.logic=None;self.type_context=None;self._host_input_types=None;self._host_output_types=None;self.node_items={};self.edge_items=[];self._section_rects={};self.frame_items={};self._layouts={};self.layout_mode=False;self.frame_drag=None;self.rebuilding=False;self._rebuild_queued=False;self._rebuild_timer=QTimer(self);self._rebuild_timer.setSingleShot(True);self._rebuild_timer.timeout.connect(self.flush_deferred_rebuild);self.panning=False;self.active_section=None;self.pending_template=None;self.clipboard=None;self.ghost=None;self.wire_start=None;self.preview_wire=None
   self.inline_editors_enabled=True
@@ -477,8 +478,20 @@ class LogicCanvas(QGraphicsView):
    item.setSelected(True);self.active_section=item.section.id
    if center:self.centerOn(item)
  def fit_all(self):
-  if self.node_items:self.fitInView(self.scene().itemsBoundingRect().adjusted(-40,-40,40,40),Qt.KeepAspectRatio)
+  if self.node_items:
+   bounds=self.scene().itemsBoundingRect().adjusted(-40,-40,40,40)
+   self.fitInView(bounds,Qt.KeepAspectRatio)
+   if self.transform().m11()<self.MIN_READABLE_ZOOM:
+    self.setTransform(QTransform.fromScale(self.MIN_READABLE_ZOOM,self.MIN_READABLE_ZOOM));self.centerOn(bounds.center())
   ensure_pan_space(self)
+  self.zoom_changed.emit()
+ def zoom_by(self,factor):
+  current=self.transform().m11()
+  if current<=0:return
+  target=max(.08,min(2.6,current*factor))
+  if abs(target-current)<.0001:return
+  ensure_pan_space(self,zoom_factor=target/current)
+  self.scale(target/current,target/current);self.zoom_changed.emit()
  def focus_section(self,nid):
   self.active_section=nid
   if nid in self._section_rects:
@@ -487,6 +500,7 @@ class LogicCanvas(QGraphicsView):
     self.setTransform(QTransform.fromScale(.7,.7));item=self.node_items.get(nid)
     if item:self.centerOn(item.scenePos()+QPointF(200,140))
    ensure_pan_space(self)
+   self.zoom_changed.emit()
  def resizeEvent(self,event):
   super().resizeEvent(event);ensure_pan_space(self)
  def event(self,e):
@@ -566,7 +580,7 @@ class LogicCanvas(QGraphicsView):
   factor=target/current;ensure_pan_space(self,zoom_factor=factor)
   before=self.mapToScene(e.position().toPoint())
   self.scale(factor,factor);after=self.mapToScene(e.position().toPoint())
-  self.translate((after-before).x(),(after-before).y());e.accept()
+  self.translate((after-before).x(),(after-before).y());self.zoom_changed.emit();e.accept()
  def drawBackground(self,p,rect):
   p.save();p.setRenderHint(QPainter.Antialiasing,False)
   p.fillRect(rect,theme_color('#141d29',self))

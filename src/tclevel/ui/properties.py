@@ -2,7 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 from PySide6.QtCore import Qt,Signal
-from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QFormLayout,QLabel,QLineEdit,QComboBox,QCheckBox,
+from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QBoxLayout,QFormLayout,QLabel,QLineEdit,QComboBox,QCheckBox,
     QGroupBox,QScrollArea,QTabWidget,QTableWidget,QTableWidgetItem,QPushButton,QPlainTextEdit,QListWidget,QListWidgetItem,QHeaderView)
 from .script import CodeEditor
 from .property_controls import SizeSelector,BackgroundSelector,ChoiceComboBox,IntegerLineEdit
@@ -53,7 +53,7 @@ class LevelProperties(QWidget):
         self.error_label=QLabel('');self.error_label.setWordWrap(True);self.error_label.setStyleSheet('color:#e3bb7a');layout.addWidget(self.error_label)
         self.tabs=QTabWidget();layout.addWidget(self.tabs,1)
         scroll=QScrollArea();scroll.setWidgetResizable(True);self.form_body=QWidget();box=QVBoxLayout(self.form_body);box.setContentsMargins(14,12,14,16)
-        columns=QHBoxLayout();left=QGroupBox('关卡基本信息');form=QFormLayout(left);form.setSpacing(12)
+        self.basic_columns=QBoxLayout(QBoxLayout.LeftToRight);left=QGroupBox('关卡基本信息');form=QFormLayout(left);form.setSpacing(12)
         self.id_field=QLineEdit();self.id_field.setReadOnly(True);form.addRow('目录 ID',self.id_field)
         self.title_field=QLineEdit();self.title_field.textEdited.connect(lambda text:self.set_field('title',text));self.title_field.editingFinished.connect(lambda:self.set_field('title',self.title_field.text()));form.addRow('显示标题',self.title_field)
         self.title_id_field=QLineEdit();self.title_id_field.setReadOnly(True);form.addRow('本地化 ID',self.title_id_field)
@@ -67,7 +67,7 @@ class LevelProperties(QWidget):
             field.editingFinished.connect(lambda k=key,f=field:self.apply_number(k,f))
             field.textChanged.connect(self.number_edited)
             form.addRow(title,field);self.numbers[key]=field
-        columns.addWidget(left,3,Qt.AlignTop)
+        self.basic_columns.addWidget(left,3,Qt.AlignTop)
         right=QGroupBox('画布与背景');form=QFormLayout(right);form.setSpacing(13)
         self.size_selector=SizeSelector();self.size_selector.valueChanged.connect(lambda value:self.set_field('size',value));form.addRow('编辑区域大小',self.size_selector)
         self.background_selector=BackgroundSelector();self.background_selector.valueChanged.connect(lambda value:self.set_field('background',value));form.addRow('背景',self.background_selector)
@@ -78,7 +78,7 @@ class LevelProperties(QWidget):
         self.open_shared_button=QPushButton('编辑…');self.open_shared_button.setAccessibleName('编辑所选共享目录')
         self.open_shared_button.setEnabled(False);self.open_shared_button.clicked.connect(lambda:self.shared_resources_requested.emit(self.shared_folder_field.value()));shared_row.addWidget(self.open_shared_button)
         form.addRow('共享数据目录',shared)
-        columns.addWidget(right,2,Qt.AlignTop);box.addLayout(columns)
+        self.basic_columns.addWidget(right,2,Qt.AlignTop);box.addLayout(self.basic_columns)
         group=QGroupBox('原版配置开关');flags=QHBoxLayout(group);self.flags={}
         for key,title in [('no_score','不记录评分'),('no_panel','隐藏底部面板'),('no_controls','隐藏控制栏'),('no_state_ui','隐藏状态 UI'),('optional','可选关卡'),('immutable_isa','固定指令集')]:
             field=QCheckBox(title);field.toggled.connect(lambda value,k=key:self.set_field(k,value));self.flags[key]=field;flags.addWidget(field)
@@ -87,6 +87,9 @@ class LevelProperties(QWidget):
         box.addStretch();scroll.setWidget(self.form_body);self.tabs.addTab(scroll,'基本属性')
         self._budget_page();self._dialogue_page()
         self.source_editor=CodeEditor();self.source_editor.textChanged.connect(self.raw_changed);self.tabs.addTab(self.source_editor,'meta.txt 源码')
+    def set_compact_layout(self,enabled):
+        self.basic_columns.setDirection(QBoxLayout.TopToBottom if enabled else QBoxLayout.LeftToRight)
+        self.basic_columns.setStretch(0,0 if enabled else 3);self.basic_columns.setStretch(1,0 if enabled else 2)
     def _budget_page(self):
         page=QWidget();layout=QVBoxLayout(page);row=QHBoxLayout();self.budget_mode=ChoiceComboBox();self.budget_mode.setObjectName('kindSelector')
         self.budget_mode.addItem('本关清单（覆盖继承）','components_available');self.budget_mode.addItem('继承后调整数量','modify_component_budget');self.budget_mode.currentIndexChanged.connect(self.load_budget);row.addWidget(self.budget_mode,1)

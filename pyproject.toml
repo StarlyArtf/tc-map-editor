@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tc-level-editor"
-version = "1.2.3"
+version = "1.2.4"
 description = "Standalone vanilla Turing Complete campaign editor"
 requires-python = ">=3.12"
 dependencies = ["PySide6-Essentials==6.10.2"]
@@ -13,4 +13,4 @@ dependencies = ["PySide6-Essentials==6.10.2"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-tclevel = ["data/*.json", "data/app-logo.png", "data/app.ico", "data/templates/campaign-files.json", "data/templates/*/manifest.json"]
+tclevel = ["data/*.json", "data/app-logo.png", "data/app.ico", "data/check.xpm", "data/templates/campaign-files.json", "data/templates/*/manifest.json"]

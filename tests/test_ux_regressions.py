@@ -164,14 +164,17 @@ class ExperienceTests(unittest.TestCase):
         self.assertEqual(doc.circuit.component(a.permanent_id).user_label,'keep me')
         self.assertEqual(w.inspected_component_id,b.permanent_id)
 
-    def test_focus_mode_keeps_small_window_usable_and_restores_panels(self):
+    def test_focus_mode_keeps_small_window_usable_and_restores_panels_on_request(self):
         w=self.window;w.resize(1000,680);w.show();self.app.processEvents()
         w.focus_action.setChecked(True);w.pages.setCurrentIndex(4);self.app.processEvents()
         self.assertTrue(w.tree_panel.isHidden());self.assertTrue(w.blueprint.library_panel.isHidden())
         self.assertTrue(w.blueprint.property_scroll.isHidden());self.assertTrue(w.blueprint.source_tabs.isHidden())
         self.assertGreaterEqual(w.blueprint.canvas.viewport().width(),600)
         self.assertLessEqual(w.minimumSizeHint().width(),1000)
-        w.focus_action.setChecked(False);self.assertFalse(w.tree_panel.isHidden());self.assertFalse(w.blueprint.library_panel.isHidden())
+        w.focus_action.setChecked(False);self.app.processEvents()
+        self.assertTrue(w.tree_panel.isHidden());self.assertTrue(w.blueprint.library_panel.isHidden())
+        self.assertTrue(w.adaptive_panels_action.isEnabled());w.adaptive_panels_action.trigger();self.app.processEvents()
+        self.assertFalse(w.tree_panel.isHidden());self.assertFalse(w.blueprint.library_panel.isHidden())
 
     def test_pending_properties_do_not_interrupt_next_component_drag(self):
         w=self.window;doc=w.current_document;a=doc.circuit.add(4,0,0);b=doc.circuit.add(4,10,10)

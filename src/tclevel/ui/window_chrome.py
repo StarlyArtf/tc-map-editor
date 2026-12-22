@@ -32,7 +32,7 @@ class GlyphButton(QToolButton):
     def __init__(self, glyph, label, parent=None, small=False):
         super().__init__(parent);self.glyph=glyph;self.setToolTip(label);self.setAccessibleName(label)
         self.setObjectName('tabClose' if small else 'windowClose' if glyph=='close' else 'captionButton')
-        self.setFixedSize(18,18) if small else self.setFixedSize(40,36)
+        self.setFixedSize(24,24) if small else self.setFixedSize(40,36)
     def paintEvent(self,event):
         super().paintEvent(event)
         painter=QPainter(self);painter.setRenderHint(QPainter.Antialiasing)
@@ -91,8 +91,12 @@ class WindowTitleBar(TitleDragArea):
         self.project_button.setMenu(project_menu);self.project_button.setPopupMode(QToolButton.InstantPopup);row.addWidget(self.project_button)
         self.drag_area=TitleDragArea(host,self);row.addWidget(self.drag_area,1)
         def title_action(action):
-            tool=QToolButton();tool.setObjectName('titleAction');tool.setDefaultAction(action);row.addWidget(tool);return tool
+            tool=QToolButton();tool.setObjectName('titleAction');tool.setDefaultAction(action)
+            if action in (host.compile_action,host.save_all_action,host.export_action):
+                tool.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+            row.addWidget(tool);return tool
         self.compile_button=title_action(host.compile_action)
+        self.compile_button.setProperty('actionRole','primary')
         self.settings_button=title_action(host.settings_action)
         self.save_all_button=title_action(host.save_all_action)
         self.export_button=title_action(host.export_action)

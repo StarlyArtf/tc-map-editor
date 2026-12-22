@@ -175,12 +175,12 @@ class AuthoringUITests(unittest.TestCase):
   canvas=self.page.canvas;pos=pos or QPointF(canvas.viewport().rect().center())
   event=QWheelEvent(pos,QPointF(canvas.viewport().mapToGlobal(pos.toPoint())),QPoint(),QPoint(0,delta),Qt.NoButton,Qt.NoModifier,Qt.NoScrollPhase,False)
   self.app.sendEvent(canvas.viewport(),event);self.app.processEvents()
- def test_arrange_large_blueprint_can_zoom_back_in(self):
+ def test_arrange_large_blueprint_keeps_readable_zoom_and_can_zoom_back_in(self):
   from PySide6.QtWidgets import QPushButton
   source=SOURCE.replace('return pass','\n'.join('var item_'+str(i)+' = '+str(i) for i in range(200))+'\nreturn pass')
   self.page.logic.source_document.set_text(source);self.page.refresh_from_source()
   button=next(b for b in self.page.findChildren(QPushButton) if b.text()=='整理节点');button.click();self.app.processEvents()
-  canvas=self.page.canvas;before=canvas.transform().m11();self.assertLess(before,.08,'Fixture must fit a large graph below the manual zoom minimum')
+  canvas=self.page.canvas;before=canvas.transform().m11();self.assertGreaterEqual(before,.55,'Large graphs must keep the readable overview floor')
   for _ in range(3):
    previous=canvas.transform().m11();self.wheel(120);self.assertGreater(canvas.transform().m11(),previous)
   self.assertEqual(self.page.logic.source_text,source)

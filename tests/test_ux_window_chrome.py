@@ -57,8 +57,8 @@ class WindowChromeTests(unittest.TestCase):
 
     def test_tabs_use_compact_font_and_custom_close_control(self):
         self.window.open_level('a');self.app.processEvents()
-        self.assertEqual(self.window.document_tabs.font().pixelSize(), 12)
-        self.assertEqual(self.window.pages.tabBar().font().pixelSize(), 12)
+        self.assertEqual(self.window.document_tabs.font().pixelSize(), 13)
+        self.assertEqual(self.window.pages.tabBar().font().pixelSize(), 13)
         close = self.window.document_tabs.close_button(1)
         close.click();self.assertEqual(self.window.document_tabs.count(), 1)
 

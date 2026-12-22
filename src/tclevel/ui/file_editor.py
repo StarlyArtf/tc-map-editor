@@ -45,7 +45,7 @@ class FileEditor(QWidget):
         for name in self.default_files:
             shortcut=QPushButton(name);shortcut.setToolTip(f'编辑当前关卡的 {name}；缺失时可输入内容后保存创建。');shortcut.setEnabled(False)
             shortcut.clicked.connect(lambda _,relative=name:self.select_file(relative));bar.addWidget(shortcut);self.file_shortcuts[name]=shortcut
-        reveal=QPushButton('在资源管理器中定位');reveal.clicked.connect(self.reveal);bar.addWidget(reveal);layout.addWidget(scrollable_toolbar(bar))
+        reveal=QPushButton('打开目录…');reveal.setToolTip('在 Windows 资源管理器中打开并定位当前关卡文件');reveal.clicked.connect(self.reveal);bar.addWidget(reveal);layout.addWidget(scrollable_toolbar(bar))
         if shared_resources:
             button=QPushButton('共享资源…');button.clicked.connect(self.shared_resources_requested.emit);bar.insertWidget(bar.count()-1,button)
         split=QSplitter();layout.addWidget(split,1);self.files=QListWidget();self.files.setMinimumWidth(160);self.files.setMaximumWidth(320);self.files.currentTextChanged.connect(self.open_file);split.addWidget(self.files)
@@ -66,7 +66,10 @@ class FileEditor(QWidget):
         if self.suffixes:names=[name for name in names if Path(name).suffix in self.suffixes]
         self.files.addItems(names);self.updating=False
         if names:
-            selected=previous if previous in names else ('test.si' if 'test.si' in names and self.suffixes else names[0])
+            readable=next((name for name in ('test.si','ui.txt','meta.txt','label.txt','default.isa','new_program.asm') if name in names),None)
+            if readable is None:
+                readable=next((name for name in names if Path(name).suffix.lower() not in {'.data','.png','.jpg','.jpeg','.bmp','.gif','.ico'}),names[0])
+            selected=previous if previous in names else readable
             self.files.setCurrentRow(names.index(selected));self.open_file(selected)
         else:
             self.editor.blockSignals(True);self.editor.setPlainText('没有此类型的文件。');self.editor.setReadOnly(True);self.editor.blockSignals(False)

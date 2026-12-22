@@ -58,7 +58,7 @@ class EditorSettingsTests(unittest.TestCase):
             scale.setCurrentIndex(scale.findData(percent))
             self.app.processEvents()
             self.assertEqual(self.window.title_bar.height(), height)
-            self.assertAlmostEqual(self.window.document_tabs.font().pixelSize(), round(12 * percent / 100), delta=1)
+            self.assertAlmostEqual(self.window.document_tabs.font().pixelSize(), round(13 * percent / 100), delta=1)
             self.assertTrue(dialog.isVisible())
         self.assertEqual(self.window.file_editor.editor.fontMetrics().height(), baseline)
 
